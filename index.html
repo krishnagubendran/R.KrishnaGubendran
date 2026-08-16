@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishna Gubendran R — ECE Student & Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E13;
+    --panel:#111820;
+    --panel-2:#0D1319;
+    --line:#20303B;
+    --trace:#5EEAD4;
+    --signal:#8B7FFF;
+    --amber:#FFB86B;
+    --text:#E6EDF3;
+    --muted:#8B98A5;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* background circuit grid */
+  .grid-bg{
+    position:fixed;inset:0;z-index:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    opacity:0.15;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  /* nav */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(10,14,19,0.75);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-weight:700;font-size:1.05rem;letter-spacing:0.02em;display:flex;align-items:center;gap:8px;}
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--trace);box-shadow:0 0 10px var(--trace);}
+  .nav-links{display:flex;gap:28px;font-size:0.88rem;color:var(--muted);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--trace);}
+  .nav-cta{
+    font-size:0.82rem;padding:8px 16px;border:1px solid var(--trace);
+    border-radius:8px;color:var(--trace);font-family:'JetBrains Mono',monospace;
+    transition:all .2s;
+  }
+  .nav-cta:hover{background:var(--trace);color:var(--bg);}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;}
+
+  /* section shell */
+  section{position:relative;z-index:1;padding:110px 0 40px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.12em;
+    color:var(--trace);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--trace);}
+  h2.section-title{font-size:2rem;font-weight:600;margin-bottom:36px;letter-spacing:-0.01em;}
+
+  /* schematic card - signature element */
+  .card{
+    position:relative;background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px;
+  }
+  .card::before, .card::after{
+    content:'';position:absolute;width:14px;height:14px;
+    border-top:2px solid var(--trace);border-left:2px solid var(--trace);
+    top:-1px;left:-1px;opacity:0.8;
+  }
+  .card::after{
+    top:auto;left:auto;bottom:-1px;right:-1px;
+    border-top:none;border-left:none;
+    border-bottom:2px solid var(--trace);border-right:2px solid var(--trace);
+  }
+
+  /* HERO */
+  .hero{padding-top:160px;min-height:92vh;display:flex;align-items:center;}
+  .hero-inner{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;}
+  .hero-tag{font-family:'JetBrains Mono',monospace;color:var(--trace);font-size:0.85rem;margin-bottom:18px;letter-spacing:0.05em;}
+  .hero h1{font-size:3.2rem;font-weight:700;line-height:1.08;letter-spacing:-0.02em;margin-bottom:18px;}
+  .hero h1 span{color:var(--trace);}
+  .hero p.lede{color:var(--muted);font-size:1.08rem;max-width:520px;margin-bottom:32px;}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+  .btn{
+    padding:13px 24px;border-radius:9px;font-size:0.9rem;font-weight:500;
+    display:inline-flex;align-items:center;gap:8px;transition:all .2s;
+  }
+  .btn-primary{background:var(--trace);color:#062018;}
+  .btn-primary:hover{box-shadow:0 0 24px rgba(94,234,212,0.4);transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--trace);color:var(--trace);}
+  .socials{display:flex;gap:18px;}
+  .socials a{
+    width:38px;height:38px;border:1px solid var(--line);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);
+    transition:all .2s;font-size:0.95rem;
+  }
+  .socials a:hover{border-color:var(--trace);color:var(--trace);transform:translateY(-2px);}
+
+  /* schematic visual */
+  .schematic{
+    position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:18px;
+    background:radial-gradient(ellipse at 30% 20%, rgba(139,127,255,0.12), transparent 55%),
+               radial-gradient(ellipse at 70% 80%, rgba(94,234,212,0.12), transparent 55%),
+               var(--panel-2);
+    overflow:hidden;
+  }
+  .schematic svg{width:100%;height:100%;}
+  .pulse{animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:0.35;}50%{opacity:1;}}
+  .dash{stroke-dasharray:6 8;animation:dash 3s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-140;}}
+  .photo-frame{
+    position:absolute;bottom:16px;right:16px;width:72px;height:72px;border-radius:10px;
+    border:1px solid var(--trace);overflow:hidden;box-shadow:0 0 20px rgba(94,234,212,0.25);
+  }
+  .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+  .about-text{color:var(--muted);font-size:1rem;}
+  .about-text strong{color:var(--text);}
+  .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+  .stat{border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .stat .num{font-family:'JetBrains Mono',monospace;color:var(--trace);font-size:1.5rem;font-weight:500;}
+  .stat .label{color:var(--muted);font-size:0.78rem;margin-top:2px;}
+
+  /* skills */
+  .skill-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .pill{
+    border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-size:0.88rem;
+    display:flex;align-items:center;gap:10px;background:var(--panel-2);
+  }
+  .pill .tag{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--amber);}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .demo-box{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px;background:#050708;}
+  .demo-box canvas{display:block;width:100%;height:auto;background:#050708;cursor:crosshair;touch-action:none;}
+  .demo-caption{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:8px 12px;font-size:0.72rem;color:var(--muted);border-top:1px solid var(--line);
+  }
+  .demo-caption .mono{font-family:'JetBrains Mono',monospace;color:var(--trace);}
+  .demo-btn{
+    font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--trace);
+    background:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;transition:all .2s;
+  }
+  .demo-btn:hover{border-color:var(--trace);background:rgba(94,234,212,0.08);}
+  .proj-num{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:0.78rem;margin-bottom:10px;}
+  .card h3{font-size:1.25rem;margin-bottom:10px;}
+  .card p{color:var(--muted);font-size:0.92rem;margin-bottom:16px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--trace);border:1px solid var(--line);border-radius:6px;padding:4px 9px;}
+
+  /* timeline */
+  .timeline{position:relative;padding-left:32px;border-left:1px solid var(--line);}
+  .t-item{position:relative;margin-bottom:36px;}
+  .t-item:last-child{margin-bottom:0;}
+  .t-item::before{
+    content:'';position:absolute;left:-37px;top:4px;width:11px;height:11px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--trace);
+  }
+  .t-date{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);margin-bottom:4px;}
+  .t-item h3{font-size:1.08rem;margin-bottom:6px;}
+  .t-item p{color:var(--muted);font-size:0.92rem;}
+
+  /* certs */
+  .cert-row{display:flex;flex-wrap:wrap;gap:14px;}
+  .cert{
+    border:1px solid var(--line);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:12px;
+    background:var(--panel-2);flex:1 1 260px;
+  }
+  .cert .ico{color:var(--amber);font-family:'JetBrains Mono',monospace;font-size:0.9rem;}
+  .cert .t{font-size:0.9rem;font-weight:500;}
+  .cert .s{color:var(--muted);font-size:0.78rem;}
+
+  /* education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .edu-card .yr{color:var(--muted);font-size:0.78rem;font-family:'JetBrains Mono',monospace;margin-bottom:6px;}
+  .edu-card h3{font-size:1.02rem;margin-bottom:4px;}
+  .edu-card .school{color:var(--muted);font-size:0.88rem;}
+  .edu-card .score{margin-top:12px;font-family:'JetBrains Mono',monospace;color:var(--trace);font-size:0.85rem;}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:32px;}
+  .contact-info .row{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:var(--muted);font-size:0.92rem;}
+  .contact-info .row .k{font-family:'JetBrains Mono',monospace;color:var(--trace);width:70px;flex-shrink:0;font-size:0.78rem;}
+  form{display:flex;flex-direction:column;gap:14px;}
+  input,textarea{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:8px;color:var(--text);
+    padding:12px 14px;font-family:'Inter',sans-serif;font-size:0.92rem;outline:none;transition:border .2s;
+  }
+  input:focus,textarea:focus{border-color:var(--trace);}
+  textarea{resize:vertical;min-height:100px;}
+  .form-note{font-size:0.76rem;color:var(--muted);}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:0.82rem;position:relative;z-index:1;}
+  footer a{color:var(--trace);}
+
+  @media(max-width:860px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .schematic{max-width:340px;margin:0 auto;order:-1;}
+    .hero h1{font-size:2.3rem;}
+    .about-grid,.proj-grid,.edu-grid,.contact-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>KG.R</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+    </div>
+    <a class="nav-cta" href="#contact">contact()</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-tag">// electronics_communication_engineering.student</div>
+      <h1>Krishna Gubendran <span>R</span></h1>
+      <p class="lede">I build at the intersection of electronics, code, and robotics — turning circuits and sensors into systems that sense, move, and respond.</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#projects">View Projects →</a>
+        <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+      </div>
+      <div class="socials">
+        <a href="https://linkedin.com/in/r-krishna-gubendran" target="_blank" title="LinkedIn">in</a>
+        <a href="https://github.com/krishnagubendran" target="_blank" title="GitHub">gh</a>
+        <a href="mailto:rk3984966@gmail.com" title="Email">@</a>
+        <a href="tel:+919790293084" title="Phone">☎</a>
+      </div>
+    </div>
+    <div class="schematic">
+      <svg viewBox="0 0 300 300" fill="none">
+        <circle cx="150" cy="150" r="4" fill="#5EEAD4" class="pulse"/>
+        <path d="M150 150 L150 60 L230 60" stroke="#20303B" stroke-width="1.5"/>
+        <path d="M150 150 L150 60 L230 60" stroke="#5EEAD4" stroke-width="1.5" class="dash"/>
+        <circle cx="230" cy="60" r="3" fill="#5EEAD4"/>
+        <path d="M150 150 L60 150 L60 230" stroke="#20303B" stroke-width="1.5"/>
+        <path d="M150 150 L60 150 L60 230" stroke="#8B7FFF" stroke-width="1.5" class="dash"/>
+        <circle cx="60" cy="230" r="3" fill="#8B7FFF"/>
+        <path d="M150 150 L230 220" stroke="#20303B" stroke-width="1.5"/>
+        <path d="M150 150 L230 220" stroke="#FFB86B" stroke-width="1.5" class="dash"/>
+        <circle cx="230" cy="220" r="3" fill="#FFB86B"/>
+        <path d="M150 150 L80 70" stroke="#20303B" stroke-width="1.5"/>
+        <path d="M150 150 L80 70" stroke="#5EEAD4" stroke-width="1.5" class="dash"/>
+        <circle cx="80" cy="70" r="3" fill="#5EEAD4"/>
+        <rect x="140" y="140" width="20" height="20" rx="4" stroke="#5EEAD4" stroke-width="1.5" class="pulse"/>
+        <rect x="212" y="42" width="36" height="20" rx="3" stroke="#20303B" stroke-width="1"/>
+        <rect x="42" y="212" width="36" height="20" rx="3" stroke="#20303B" stroke-width="1"/>
+        <rect x="212" y="202" width="36" height="20" rx="3" stroke="#20303B" stroke-width="1"/>
+      </svg>
+      <div class="photo-frame">
+        <img src="data:image/jpeg;base64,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" alt="Krishna Gubendran R" onerror="this.parentElement.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">01 — About</div>
+    <h2 class="section-title">Career objective</h2>
+    <div class="about-grid">
+      <p class="about-text">Motivated <strong>Electronics and Communication Engineering</strong> student with a strong foundation in programming, circuit analysis, and problem-solving. Eager to apply hands-on experience from internships in <strong>optical fiber communication</strong> and <strong>rail system simulation</strong>, along with independent robotics projects, to contribute to real technical goals while continuously growing my skills in a dynamic, real-world environment.</p>
+      <div>
+        <div class="stat-row">
+          <div class="stat"><div class="num">7.82</div><div class="label">Current CGPA</div></div>
+          <div class="stat"><div class="num">2027</div><div class="label">Expected Graduation</div></div>
+          <div class="stat"><div class="num">02</div><div class="label">Internships Completed</div></div>
+          <div class="stat"><div class="num">02</div><div class="label">Robotics Projects</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">02 — Toolkit</div>
+    <h2 class="section-title">Skills</h2>
+    <div class="skill-row">
+      <div class="pill"><span class="tag">LANG</span>Java (Basics)</div>
+      <div class="pill"><span class="tag">WEB</span>HTML</div>
+      <div class="pill"><span class="tag">CORE</span>Circuit Analysis</div>
+      <div class="pill"><span class="tag">DOMAIN</span>Optical Fiber Systems</div>
+      <div class="pill"><span class="tag">DOMAIN</span>Rail Signal Simulation</div>
+      <div class="pill"><span class="tag">HW</span>Sensors &amp; Microcontrollers</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">03 — Build log</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="proj-grid">
+      <div class="card">
+        <div class="proj-num">PRJ / 01</div>
+        <h3>Light Following Robot</h3>
+        <p>Autonomous robot using LDR sensors, motor drivers, and a microcontroller to detect and follow light — with navigation logic for forward movement, left/right turns, and stop conditions.</p>
+        <div class="demo-box">
+          <canvas id="lfrCanvas" width="460" height="260"></canvas>
+          <div class="demo-caption">
+            <span class="mono">MOVE CURSOR OVER SIM</span> — drag the light, watch the sensors steer the robot
+            <button id="lfrReset" class="demo-btn">Reset</button>
+          </div>
+        </div>
+        <div class="chip-row">
+          <span class="chip">LDR Sensors</span>
+          <span class="chip">Motor Drivers</span>
+          <span class="chip">Microcontroller</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="proj-num">PRJ / 02</div>
+        <h3>Surveillance Rescue Bot</h3>
+        <p>Rescue bot equipped with sensors, a camera, and wireless communication for real-time monitoring and navigation — built to reduce risk to human personnel in disaster zones.</p>
+        <div class="demo-box">
+          <canvas id="srbCanvas" width="460" height="260"></canvas>
+          <div class="demo-caption">
+            <span class="mono" id="srbStatus">SCANNING…</span> — camera sweeps the zone, pings base station on detection
+            <button id="srbReset" class="demo-btn">Reset</button>
+          </div>
+        </div>
+        <div class="chip-row">
+          <span class="chip">Sensors</span>
+          <span class="chip">Camera Feed</span>
+          <span class="chip">Wireless Comm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">04 — In the field</div>
+    <h2 class="section-title">Internship Experience</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">In-plant training</div>
+        <h3>Optical Fiber Communication — BSNL</h3>
+        <p>Completed in-plant training focused on optical fiber communication systems, gaining practical and theoretical knowledge of modern telecom infrastructure.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">In-plant training</div>
+        <h3>Rail System Simulation — Rail InfoTech Services</h3>
+        <p>Completed in-plant training focused on rail system simulation and railway operations, gaining exposure to modern railway technologies and control systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="eyebrow">05 — Verified</div>
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-row">
+      <div class="cert"><div class="ico">✓</div><div><div class="t">Digital Marketing</div><div class="s">ADAOVI</div></div></div>
+      <div class="cert"><div class="ico">✓</div><div><div class="t">Rail System Simulation</div><div class="s">Rail InfoTech Services</div></div></div>
+      <div class="cert"><div class="ico">✓</div><div><div class="t">Optical Fiber Communication</div><div class="s">BSNL</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">06 — Foundation</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid">
+      <div class="card edu-card">
+        <div class="yr">SEPT 2023 — MAY 2027</div>
+        <h3>B.E. Electronics and Communication Engineering</h3>
+        <div class="school">V.S.B College of Engineering Technical Campus</div>
+        <div class="score">CGPA: 7.82</div>
+      </div>
+      <div class="card edu-card">
+        <div class="yr">JUNE 2022 — MAY 2023</div>
+        <h3>HSC — Computer Science</h3>
+        <div class="school">Scism Matric Higher Secondary School</div>
+        <div class="score">Percentage: 65%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow">07 — Connect</div>
+    <h2 class="section-title">Get in touch</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="row"><span class="k">PHONE</span>+91 9790293084</div>
+        <div class="row"><span class="k">EMAIL</span>rk3984966@gmail.com</div>
+        <div class="row"><span class="k">LINKEDIN</span>r-krishna-gubendran</div>
+        <div class="row"><span class="k">GITHUB</span>krishnagubendran</div>
+        <div class="row"><span class="k">BASE</span>Bodinayakanur, Theni District</div>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Thanks — this is a static demo form. Connect a backend (e.g. Formspree) to receive messages.');">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Your email" required>
+        <textarea placeholder="Your message" required></textarea>
+        <button class="btn btn-primary" type="submit" style="align-self:flex-start;border:none;cursor:pointer;">Send Message →</button>
+        <div class="form-note">Static form — wire up to Formspree, EmailJS, or a backend of your choice to go live.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Krishna Gubendran R — Built with circuits, code, and curiosity.</div>
+</footer>
+
+<script>
+// polyfill for CanvasRenderingContext2D.roundRect (older Safari/WebView support)
+if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    if (typeof r === 'number') r = {tl: r, tr: r, br: r, bl: r};
+    this.beginPath();
+    this.moveTo(x + r.tl, y);
+    this.lineTo(x + w - r.tr, y);
+    this.arcTo(x + w, y, x + w, y + r.tr, r.tr);
+    this.lineTo(x + w, y + h - r.br);
+    this.arcTo(x + w, y + h, x + w - r.br, y + h, r.br);
+    this.lineTo(x + r.bl, y + h);
+    this.arcTo(x, y + h, x, y + h - r.bl, r.bl);
+    this.lineTo(x, y + r.tl);
+    this.arcTo(x, y, x + r.tl, y, r.tl);
+    this.closePath();
+    return this;
+  };
+}
+</script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+
+<script>
+(function(){
+  const canvas = document.getElementById('lfrCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  let robot, light, t, running = true;
+  let pointerActive = false;
+  let pointerX = W/2, pointerY = 50;
+
+  function init(){
+    robot = { x: W/2, y: H - 40, heading: -Math.PI/2, speed: 0 };
+    t = 0;
+    pointerActive = false;
+  }
+  init();
+
+  function lightPos(){
+    if(pointerActive){
+      return { x: pointerX, y: pointerY };
+    }
+    return { x: W/2 + Math.sin(t*0.008)*(W/2 - 60), y: 50 + Math.sin(t*0.02)*8 };
+  }
+
+  function getCanvasCoords(evt){
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+    const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+    return {
+      x: (clientX - rect.left) * scaleX,
+      y: (clientY - rect.top) * scaleY
+    };
+  }
+
+  canvas.addEventListener('pointermove', function(evt){
+    const p = getCanvasCoords(evt);
+    pointerX = Math.max(10, Math.min(W-10, p.x));
+    pointerY = Math.max(10, Math.min(H-10, p.y));
+    pointerActive = true;
+  });
+  canvas.addEventListener('pointerleave', function(){
+    pointerActive = false;
+  });
+  canvas.addEventListener('pointerdown', function(evt){
+    const p = getCanvasCoords(evt);
+    pointerX = Math.max(10, Math.min(W-10, p.x));
+    pointerY = Math.max(10, Math.min(H-10, p.y));
+    pointerActive = true;
+  });
+
+  function sensorReading(sx, sy){
+    const lp = lightPos();
+    const d = Math.hypot(lp.x - sx, lp.y - sy);
+    return Math.max(0, 1 - d / 340); // 0 = dark, 1 = bright
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // faint grid
+    ctx.strokeStyle = 'rgba(32,48,59,0.5)';
+    ctx.lineWidth = 1;
+    for(let gx=0; gx<W; gx+=30){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke(); }
+    for(let gy=0; gy<H; gy+=30){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
+
+    const lp = lightPos();
+
+    // light glow
+    const grad = ctx.createRadialGradient(lp.x, lp.y, 0, lp.x, lp.y, 90);
+    grad.addColorStop(0, 'rgba(255,184,107,0.55)');
+    grad.addColorStop(1, 'rgba(255,184,107,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(lp.x, lp.y, 90, 0, Math.PI*2); ctx.fill();
+
+    ctx.fillStyle = '#FFB86B';
+    ctx.beginPath(); ctx.arc(lp.x, lp.y, 6, 0, Math.PI*2); ctx.fill();
+
+    // sensor positions (relative to robot heading)
+    const sensorOffset = 14;
+    const perpX = Math.cos(robot.heading + Math.PI/2);
+    const perpY = Math.sin(robot.heading + Math.PI/2);
+    const leftS = { x: robot.x - perpX*sensorOffset, y: robot.y - perpY*sensorOffset };
+    const rightS = { x: robot.x + perpX*sensorOffset, y: robot.y + perpY*sensorOffset };
+
+    const leftVal = sensorReading(leftS.x, leftS.y);
+    const rightVal = sensorReading(rightS.x, rightS.y);
+
+    // steering: turn toward brighter sensor
+    const diff = rightVal - leftVal;
+    robot.heading += diff * 0.06;
+
+    // move forward, slow down when close/aligned & bright
+    const distToLight = Math.hypot(lp.x - robot.x, lp.y - robot.y);
+    const targetSpeed = distToLight > 70 ? 1.1 : 0.2;
+    robot.speed += (targetSpeed - robot.speed) * 0.08;
+    robot.x += Math.cos(robot.heading) * robot.speed;
+    robot.y += Math.sin(robot.heading) * robot.speed;
+
+    robot.x = Math.max(20, Math.min(W-20, robot.x));
+    robot.y = Math.max(20, Math.min(H-20, robot.y));
+
+    // draw robot
+    ctx.save();
+    ctx.translate(robot.x, robot.y);
+    ctx.rotate(robot.heading + Math.PI/2);
+
+    // body
+    ctx.fillStyle = '#111820';
+    ctx.strokeStyle = '#5EEAD4';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(-13, -16, 26, 32, 6);
+    ctx.fill(); ctx.stroke();
+
+    // direction indicator
+    ctx.fillStyle = '#5EEAD4';
+    ctx.beginPath();
+    ctx.moveTo(0, -20); ctx.lineTo(-5, -12); ctx.lineTo(5, -12); ctx.closePath();
+    ctx.fill();
+
+    // sensors (glow by reading)
+    ctx.fillStyle = `rgba(139,127,255,${0.3 + leftVal*0.7})`;
+    ctx.beginPath(); ctx.arc(-13, -8, 4, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = `rgba(139,127,255,${0.3 + rightVal*0.7})`;
+    ctx.beginPath(); ctx.arc(13, -8, 4, 0, Math.PI*2); ctx.fill();
+
+    ctx.restore();
+
+    t += 1;
+  }
+
+  document.getElementById('lfrReset').addEventListener('click', function(){
+    init();
+  });
+
+  // pause when off-screen for performance (does not restart the loop, just gates drawing)
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { running = e.isIntersecting; });
+  }, {threshold: 0.1});
+  obs.observe(canvas);
+
+  function loop(){
+    if(running){
+      try { draw(); } catch(err){ console.error('LFR sim error:', err); }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+(function(){
+  const canvas = document.getElementById('srbCanvas');
+  const ctx = canvas.getContext('2d');
+  const statusEl = document.getElementById('srbStatus');
+  const W = canvas.width, H = canvas.height;
+
+  const base = { x: 30, y: 30 };
+  const rubble = [
+    { x: 220, y: 60, w: 46, h: 26 },
+    { x: 120, y: 170, w: 60, h: 22 },
+    { x: 330, y: 150, w: 40, h: 40 }
+  ];
+  let survivors, path, bot, pathIdx, t, running, pings;
+
+  function init(){
+    survivors = [
+      { x: 380, y: 60, found: false, pulse: 0 },
+      { x: 90, y: 220, found: false, pulse: 0 },
+      { x: 300, y: 220, found: false, pulse: 0 }
+    ];
+    path = [
+      {x: 60, y: 60}, {x: 400, y: 50}, {x: 400, y: 130},
+      {x: 250, y: 130}, {x: 250, y: 230}, {x: 60, y: 230}, {x: 60, y: 130}
+    ];
+    bot = { x: path[0].x, y: path[0].y, heading: 0 };
+    pathIdx = 1;
+    t = 0;
+    running = true;
+    pings = [];
+    statusEl.textContent = 'SCANNING…';
+  }
+  init();
+
+  function dist(ax,ay,bx,by){ return Math.hypot(ax-bx, ay-by); }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // grid floor
+    ctx.strokeStyle = 'rgba(32,48,59,0.5)';
+    ctx.lineWidth = 1;
+    for(let gx=0; gx<W; gx+=30){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke(); }
+    for(let gy=0; gy<H; gy+=30){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
+
+    // rubble / obstacles
+    ctx.fillStyle = 'rgba(139,127,255,0.10)';
+    ctx.strokeStyle = 'rgba(139,127,255,0.5)';
+    ctx.lineWidth = 1;
+    rubble.forEach(r => { ctx.fillRect(r.x, r.y, r.w, r.h); ctx.strokeRect(r.x, r.y, r.w, r.h); });
+
+    // base station
+    ctx.strokeStyle = '#5EEAD4';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(base.x-12, base.y-12, 24, 24);
+    ctx.fillStyle = '#5EEAD4';
+    ctx.font = '9px monospace';
+    ctx.fillText('BASE', base.x-13, base.y+26);
+
+    // move bot along path
+    const target = path[pathIdx];
+    const dx = target.x - bot.x, dy = target.y - bot.y;
+    const d = Math.hypot(dx, dy);
+    const targetHeading = Math.atan2(dy, dx);
+    let hd = targetHeading - bot.heading;
+    while(hd > Math.PI) hd -= Math.PI*2;
+    while(hd < -Math.PI) hd += Math.PI*2;
+    bot.heading += hd * 0.08;
+    if(d > 3){
+      bot.x += Math.cos(bot.heading) * 1.3;
+      bot.y += Math.sin(bot.heading) * 1.3;
+    } else {
+      pathIdx = (pathIdx + 1) % path.length;
+    }
+
+    // camera FOV cone (sweeps as it drives)
+    const fovAngle = Math.PI/3.2;
+    const fovRange = 110;
+    const sweep = Math.sin(t*0.03) * 0.15;
+    const coneDir = bot.heading + sweep;
+
+    ctx.save();
+    ctx.translate(bot.x, bot.y);
+    const grad = ctx.createRadialGradient(0,0,0, 0,0,fovRange);
+    grad.addColorStop(0, 'rgba(94,234,212,0.22)');
+    grad.addColorStop(1, 'rgba(94,234,212,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.arc(0,0, fovRange, coneDir - fovAngle/2, coneDir + fovAngle/2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // detect survivors within cone
+    let anyNewFind = false;
+    survivors.forEach(s => {
+      const sd = dist(bot.x, bot.y, s.x, s.y);
+      let angTo = Math.atan2(s.y - bot.y, s.x - bot.x) - coneDir;
+      while(angTo > Math.PI) angTo -= Math.PI*2;
+      while(angTo < -Math.PI) angTo += Math.PI*2;
+      const inCone = sd < fovRange && Math.abs(angTo) < fovAngle/2;
+      if(inCone && !s.found){
+        s.found = true;
+        anyNewFind = true;
+        pings.push({ x: s.x, y: s.y, life: 0 });
+      }
+      // draw survivor marker
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.found ? 6 : 4, 0, Math.PI*2);
+      ctx.fillStyle = s.found ? '#FFB86B' : 'rgba(230,237,243,0.35)';
+      ctx.fill();
+      if(s.found){
+        ctx.strokeStyle = 'rgba(255,184,107,0.5)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 6 + Math.sin(t*0.1)*3, 0, Math.PI*2);
+        ctx.stroke();
+      }
+    });
+    if(anyNewFind){
+      statusEl.textContent = 'SURVIVOR DETECTED — TRANSMITTING';
+      setTimeout(() => { if(running) statusEl.textContent = 'SCANNING…'; }, 1400);
+    }
+
+    // pings traveling from survivor to base
+    pings.forEach(p => p.life += 0.02);
+    pings = pings.filter(p => p.life < 1);
+    pings.forEach(p => {
+      const px = p.x + (base.x - p.x) * p.life;
+      const py = p.y + (base.y - p.y) * p.life;
+      ctx.beginPath();
+      ctx.arc(px, py, 3, 0, Math.PI*2);
+      ctx.fillStyle = '#FFB86B';
+      ctx.fill();
+    });
+
+    // draw bot
+    ctx.save();
+    ctx.translate(bot.x, bot.y);
+    ctx.rotate(bot.heading);
+    ctx.fillStyle = '#111820';
+    ctx.strokeStyle = '#5EEAD4';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(-11, -9, 24, 18, 4);
+    ctx.fill(); ctx.stroke();
+    // camera lens
+    ctx.fillStyle = '#8B7FFF';
+    ctx.beginPath();
+    ctx.arc(11, 0, 3, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+
+    t += 1;
+  }
+
+  document.getElementById('srbReset').addEventListener('click', init);
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { running = e.isIntersecting; });
+  }, {threshold: 0.1});
+  obs.observe(canvas);
+
+  function loop(){
+    if(running){
+      try { draw(); } catch(err){ console.error('SRB sim error:', err); }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
+</body>
+</html>
